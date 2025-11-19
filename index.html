@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web For Dissa ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <audio id="backgroundMusic" loop>
+        <source src="assets/bgm.mp3" type="audio/mp3"> 
+        Browser Anda tidak mendukung tag audio.
+    </audio>
+
+    <div class="heart-fall-container">
+        <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+        <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+    </div>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <section class="page" id="page1">
+            <div class="card-front-content">
+                <h1>Hai My Lovee ...</h1>
+                
+                <div class="love-image-container">
+                    <img src="images/foto0.jpg" alt="Foto Ilustrasi" class="love-image">
+                    <span class="love-overlay"></span>
+                </div>
+                
+                <p>Dissa Sayang Ziyad Enggaa ?</p>
+                <div class="button-group">
+                    <button class="open-button" onclick="nextPage()">BANGET LAHH</button>
+                    <button class="open-button" id="biasaAjaBtn" onclick="moveButton()">BIASA AJA</button> 
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="page2">
+            <div class="photo-slider-container">
+                <div class="photo-slider" id="photoSlider">
+                    
+                    <div class="polaroid-slide">
+                        <img src="images/foto1.jpg" alt="Foto 1" class="polaroid-image">
+                        <p class="caption">05-08-2025</p>
+                        <p class="caption-detail">Ingat engga sayang ini fotbar pertama kita ... dimana momen itu kita masih lagi bangun kepercayaan antar satu sama lain wkwkwk</p>
+                    </div>
+                    <div class="polaroid-slide">
+                        <img src="images/foto2.jpg" alt="Foto 2" class="polaroid-image">
+                        <p class="caption">23-08-2025</p>
+                        <p class="caption-detail">Kalo ini fotbar pertama kali aku ketemu mamah dan kamu anterin aku ke kampus. Sweet banget sih cewe akuu</p>
+                    </div>
+                    <div class="polaroid-slide">
+                        <img src="images/foto3.jpg" alt="Foto 3" class="polaroid-image">
+                        <p class="caption">30-08-2025</p>
+                        <p class="caption-detail">Nah yang ini fotbar pertama kali aku untuk berani-in diri ke rumah kamu wkwkwk waktu itu gugup banget jujur tapi sekaligus HAPPY BANGETT, karna di sambut baik sama keluarga kamu</p>
+                    </div>
+                    <div class="polaroid-slide">
+                        <img src="images/foto4.jpg" alt="Foto 4" class="polaroid-image">
+                        <p class="caption">05-09-2025</p>
+                        <p class="caption-detail">AHAHAHAHA kalo ini waktu pertama kali kamu ke rumah aku dan kita sekalian netfilx date yaa cerita nya </p>
+                    </div>
+                    
+                    <div class="polaroid-slide"><img src="images/foto5.jpg" alt="Foto 5" class="polaroid-image"><p class="caption">08-09-2025</p><p class="caption-detail">Foto ini ingetin aku waktu pertama kali lihat kamu di titik tercapee.Tapi secape nya kamu masih bisa bajidoran yee</p></div>
+                    <div class="polaroid-slide"><img src="images/foto6.jpg" alt="Foto 6" class="polaroid-image"><p class="caption">05-10-2025</p><p class="caption-detail">Dan akhirnya kita fotobox untuk pertama kali nya yaa walau dc kita engga senada setidaknya visi misi hubungan kita tetap senada asekk</p></div>
+                    <div class="polaroid-slide"><img src="images/foto7.jpg" alt="Foto 7" class="polaroid-image"><p class="caption">31-10-2025</p><p class="caption-detail">Kalo ini fotbar pertama aku lihat kamu jadi cewe yang super duper cantik,baik,manis,pengertian dan se efford itu ngeusahain aku. thanks a lot yaa</p></div>
+                    <div class="polaroid-slide"><img src="images/foto8.jpg" alt="Foto 8" class="polaroid-image"><p class="caption">09-11-2025</p><p class="caption-detail">Sebenarnya masih banyak momen terindah kita yang gak dimasukin disinii jadi kita keep sendiri di pikiran kita yaa sayang. soalnya mau gimana lagi ntar jempol kamu keriting terus nge-tap layar kalo di masukin semua wkwkwk</p></div>
+                </div>
+            </div>
+            
+            <div class="slider-controls">
+                <button class="nav-arrow" onclick="prevPhoto()">&#9664;</button> 
+                <button class="nav-arrow" onclick="nextPhoto()">&#9654;</button>
+            </div>
+        </section>
+
+        <section class="page" id="page3">
+            <div class="card-content">
+                <h2>Happy 111 Days ! </h2>
+                <p class="message">
+                    "Dari hari ke 1 sampai ke 111, Makasih yaa sayang untuk semua momen indah yang kita laluin, dan kamu tauu ? Memilih kamu adalah keputusan terbaik yang pernah aku ambil. Kita terusin perjalanan ini bareng-bareng yaa, sampai di titik semua impian dan harapan kita tercapai, sampai di titik kita kembali ke rumah yang sama, dan sampai di titik kita bakal lupa akan kerasnya dunia. Walau aku tau engga mudah karena badai pasti akan datang, tapi setidaknya gada kata sulit kalau kita hadapin semua sama sama. Dan aku harap semoga pada hubungan ini kita lebih banyak lagi menciptakan kenangan indah dan berkesan yang takkan pernah terlupakan oleh waktu yaa . Makasih untuk selalu bertahan dan mengusahakan di hubungan kita sayanggkuu.. Ziyaad Sayang Bangett Sama Dissa I LOVE YOU INFINETLY SAYANGG ❤️."
+                </p>
+                <button class="end-button" onclick="showEndMessage()">See you in next month</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

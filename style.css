@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+/* GLOBAL STYLES */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%); 
+    overflow: hidden; 
+    color: white; 
+    position: relative; 
+    z-index: 0; 
+}
+
+/* ============================================================== */
+/* HATI JATUH ANIMATION */
+/* ============================================================== */
+.heart-fall-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: -1; }
+.heart { position: absolute; color: #ff6b81; animation: fall linear infinite; font-size: 20px; opacity: 0; transform: translateY(-100px); }
+@keyframes fall { 0% { opacity: 0; transform: translateY(-100px) scale(0.8) rotate(0deg); } 10% { opacity: 0.8; } 90% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(110vh) scale(1.2) rotate(360deg); } }
+.heart:nth-child(1) { animation-delay: 0s; left: 10%; font-size: 25px; } .heart:nth-child(2) { animation-delay: 2s; left: 30%; font-size: 18px; animation-duration: 10s; } .heart:nth-child(3) { animation-delay: 4s; left: 60%; font-size: 30px; animation-duration: 8s; } .heart:nth-child(4) { animation-delay: 1s; left: 80%; font-size: 22px; animation-duration: 12s; } .heart:nth-child(5) { animation-delay: 3s; left: 5%; font-size: 15px; animation-duration: 9s; } .heart:nth-child(6) { animation-delay: 5s; left: 45%; font-size: 28px; animation-duration: 11s; } .heart:nth-child(7) { animation-delay: 0.5s; left: 70%; font-size: 20px; animation-duration: 7s; } .heart:nth-child(8) { animation-delay: 2.5s; left: 20%; font-size: 35px; animation-duration: 13s; } .heart:nth-child(9) { animation-delay: 4.5s; left: 90%; font-size: 17px; animation-duration: 9.5s; } .heart:nth-child(10) { animation-delay: 1.5s; left: 35%; font-size: 24px; animation-duration: 8.5s; }
+#fullScreenVideo { display: none; } 
+
+/* CONTAINER UTAMA SLIDE (FIXED: 100% width) */
+.main-wrapper {
+    display: flex;
+    width: 100%; 
+    height: 100vh; 
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+    justify-content: flex-start;
+}
+
+/* SETIAP HALAMAN */
+.page {
+    flex: 0 0 100%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    height: 100vh;
+    background: none; 
+}
+
+/* ============================================================== */
+/* PAGE 1: FOTO DENGAN OVERLAY (UPDATED) */
+/* ============================================================== */
+.love-image-container {
+    position: relative;
+    width: 150px; 
+    height: 150px;
+    margin: 10px auto 15px auto;
+}
+
+.love-image {
+    width: 100%; 
+    height: 100%;
+    object-fit: cover; 
+    display: block; 
+    border-radius: 50%; 
+    border: 4px solid #ffc8dd; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.love-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+
+/* ============================================================== */
+/* PAGE 2: GALERI FOTO (8 FOTO) */
+/* ============================================================== */
+#page2 {
+    background: rgba(255, 220, 230, 0.85); 
+    position: relative; 
+    padding-bottom: 80px; 
+}
+
+/* CONTAINER FOTO UTAMA */
+.photo-slider-container {
+    width: 280px; 
+    max-width: 90%;
+    height: auto;
+    position: relative; 
+    margin: 0 auto 40px auto; 
+    transform: none; 
+}
+
+.photo-slider { position: relative; width: 100%; height: auto; display: flex; transition: transform 0.4s ease-out; overflow: visible; margin: 0; padding: 0; }
+.polaroid-slide { position: absolute; top: 0; left: 0; width: 100%; height: auto; padding: 10px 10px 30px 10px; box-sizing: border-box; background-color: white; border-radius: 5px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); text-align: center; transform: translateX(100vw) rotate(0deg); transition: transform 0.4s ease-out, opacity 0.4s ease-out; opacity: 0; z-index: 1; }
+.polaroid-slide.active { opacity: 1; transform: translateX(0) rotate(0deg); z-index: 5; }
+.polaroid-slide.next-1 { opacity: 1; transform: translate(15px, 15px) rotate(3deg); z-index: 4; }
+.polaroid-slide.next-2 { opacity: 1; transform: translate(30px, 30px) rotate(6deg); z-index: 3; }
+.polaroid-slide.next-3 { opacity: 1; transform: translate(45px, 45px) rotate(9deg); z-index: 2; }
+.polaroid-slide.next-4 { opacity: 0; transform: translate(60px, 60px) rotate(12deg); z-index: 1; } 
+.polaroid-slide.next-5 { opacity: 0; transform: translate(75px, 75px) rotate(15deg); z-index: 0; }
+.polaroid-slide.next-6 { opacity: 0; transform: translate(90px, 90px) rotate(18deg); z-index: 0; }
+.polaroid-slide.next-7 { opacity: 0; transform: translate(105px, 105px) rotate(21deg); z-index: 0; }
+
+.polaroid-image { width: 100%; height: auto; max-height: 250px; object-fit: contain; display: block; margin: 0 auto 5px auto; border: 1px solid #eee; }
+.caption { font-size: 0.95em; color: #444; font-style: normal; font-weight: 500; margin-bottom: 2px; } /* Jarak minimal untuk caption atas */
+.caption-detail { font-size: 0.85em; color: #666; margin: 0; line-height: 1.3;} /* Gaya baru untuk kalimat kedua */
+
+.slider-controls { display: flex; gap: 20px; position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); z-index: 10; }
+.nav-arrow { background-color: #ffc8dd; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.5em; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.2); transition: all 0.2s; line-height: 50px; font-weight: bold; color: #e91e63; display: flex; justify-content: center; align-items: center; }
+.nav-arrow:hover { background-color: #e91e63; color: white; transform: translateY(-2px); }
+
+/* ============================================================== */
+/* KONTEN PAGE 1 & 3 (UMUM) */
+/* ============================================================== */
+.card-front-content, .card-content { 
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    max-width: 400px; 
+    width: 90%; 
+    color: #333; 
+    margin: 0 auto;
+}
+
+.card-front-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    color: #e91e63;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 10px;
+}
+
+h2 { 
+    font-family: 'Dancing Script', cursive; 
+    font-size: 2.4em; 
+    color: #e91e63; 
+    margin-top: 0; 
+    margin-bottom: 15px;
+    font-weight: 700; /* FIX: Memastikan font 'Dancing Script' bold */
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    position: relative; 
+    margin-top: 30px;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+/* ------------------------------------------------ */
+/* STYLING TOMBOL UMUM */
+/* ------------------------------------------------ */
+
+.open-button, .next-button, .end-button {
+    font-weight: bold; 
+    background-color: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px 28px; 
+    border-radius: 30px; 
+    font-size: 1.05em;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(233, 30, 99, 0.3); 
+    transition: all 0.3s ease;
+    flex-grow: 1;
+    min-width: 120px;
+    max-width: 45%;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .open-button, .next-button, .end-button { font-size: 0.95em; padding: 10px 15px; max-width: 100%; }
+    .card-front-content, .card-content { max-width: 95%; padding: 30px 20px; }
+    .button-group { flex-direction: row; gap: 10px; margin-top: 20px; }
+    .photo-slider-container { width: 85vw; max-width: 350px; height: auto; transform: rotate(0deg); }
+    .polaroid-slide { transform: rotate(0deg) !important; padding: 10px 10px 40px 10px; position: relative; left: auto; top: auto; opacity: 1; z-index: auto; }
+    .polaroid-slide:not(.active) { display: none; }
+    .polaroid-image { max-height: 200px; }
+    .slider-controls { bottom: 120px; }
+}
